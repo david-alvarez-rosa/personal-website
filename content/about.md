@@ -13,7 +13,7 @@ seotitle = "About | David Álvarez Rosa"
   sup { display: none; }
   .side img { max-width: 225px; box-shadow: none; margin-top: -26px;}
   main .side:not(.meta):not(.byline):not(:has(img)) .sep { display: block; }
-  @media (max-width: 860px) {
+  @media screen and (max-width: 860px) {
     .side img { margin-top: 0!important; }
     main .side:not(.meta):not(.byline):not(:has(img)) {
       float: none;
@@ -25,6 +25,9 @@ seotitle = "About | David Álvarez Rosa"
     main .side:not(.meta):not(.byline):not(:has(img)) + br { display: none; }
     main .side:not(.meta):not(.byline):not(:has(img)) .sep { display: inline; }
     main .side:not(.meta):not(.byline):not(:has(img)) .sep::before { content: "·"; margin: 0 0.4rem; }
+  }
+  @media print {
+    .side img { max-width: 12rem; margin-top: 0; }
   }
   main p:first-of-type::first-letter { float: revert; font-size: revert; font-family: revert; padding: revert; }
 </style>

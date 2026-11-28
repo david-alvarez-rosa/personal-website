@@ -3062,7 +3062,7 @@ CLOSED: [2026-01-24 Sat 12:31]
   sup { display: none; }
   .side img { max-width: 225px; box-shadow: none; margin-top: -26px;}
   main .side:not(.meta):not(.byline):not(:has(img)) .sep { display: block; }
-  @media (max-width: 860px) {
+  @media screen and (max-width: 860px) {
     .side img { margin-top: 0!important; }
     main .side:not(.meta):not(.byline):not(:has(img)) {
       float: none;
@@ -3261,3 +3261,6 @@ You've been unsubscribed.  Sorry to see you go---you won't receive any
 more emails from this list.
 
 Changed your mind?  You can [[/#subscribe][subscribe again]] anytime.
+  @media print {
+    .side img { max-width: 12rem; margin-top: 0; }
+  }
