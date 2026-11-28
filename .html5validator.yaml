@@ -17,6 +17,7 @@ ignore_re:
   - 'is not a "color-stop" value'
   - 'Property "paint-order"'
   - 'Property "text-wrap"'
+  - 'Property "print-color-adjust"'
   - 'Property "size-adjust"'
   - 'Property "ascent-override"'
   - 'Property "descent-override"'
