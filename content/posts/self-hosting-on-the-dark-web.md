@@ -38,7 +38,7 @@ address it generates
 ```sh
 $ sudo systemctl restart tor@default
 $ sudo cat /var/lib/tor/blog/hostname
-dhevt6e4rtgbtr3jh53xrpwmgtilkah6nyjujocsspssrsexc7omxhid.onion
+dalvrosaxg5lmevb72jfblxqamcpku7gfmo7megnm4mbxx5v7frmzrqd.onion
 ```
 
 
@@ -52,7 +52,7 @@ encryption.
 ```nginx
 server {
   listen 127.0.0.1:8080;
-  server_name dhevt6e4rtgbtr3jh53xrpwmgtilkah6nyjujocsspssrsexc7omxhid.onion;
+  server_name dalvrosaxg5lmevb72jfblxqamcpku7gfmo7megnm4mbxx5v7frmzrqd.onion;
 
   root /srv/tor.david.alvarezrosa.com;
   index index.html;
@@ -75,7 +75,7 @@ over Tor.  The fix is to build a second copy with the onion as its base
 URL
 
 ```sh
-$ hugo --minify --baseURL="http://dhevt6e4rtgbtr3jh53xrpwmgtilkah6nyjujocsspssrsexc7omxhid.onion/"
+$ hugo --minify --baseURL="http://dalvrosaxg5lmevb72jfblxqamcpku7gfmo7megnm4mbxx5v7frmzrqd.onion/"
 ```
 
 The deploy pipeline does this automatically: every push builds the site
@@ -85,7 +85,7 @@ root, so the two stay in sync without any manual work.[^fn:3]
 <br />
 
 That's it.  Read this site over Tor at
-`dhevt6e4rtgbtr3jh53xrpwmgtilkah6nyjujocsspssrsexc7omxhid.onion`.
+`dalvrosaxg5lmevb72jfblxqamcpku7gfmo7megnm4mbxx5v7frmzrqd.onion`.
 
 [^fn:1]: Open it in the
     [Tor Browser](https://www.torproject.org/).  There is no certificate authority, no DNS, and no exposed

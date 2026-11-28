@@ -151,7 +151,7 @@ jobs:
       deployments: write
     environment:
       name: production-tor
-      url: http://dhevt6e4rtgbtr3jh53xrpwmgtilkah6nyjujocsspssrsexc7omxhid.onion
+      url: http://dalvrosaxg5lmevb72jfblxqamcpku7gfmo7megnm4mbxx5v7frmzrqd.onion
 
     steps:
       - name: Checkout repo
@@ -167,7 +167,7 @@ jobs:
           extended: true
 
       - name: Build site
-        run: hugo --minify --panicOnWarning --baseURL="http://dhevt6e4rtgbtr3jh53xrpwmgtilkah6nyjujocsspssrsexc7omxhid.onion/"
+        run: hugo --minify --panicOnWarning --baseURL="http://dalvrosaxg5lmevb72jfblxqamcpku7gfmo7megnm4mbxx5v7frmzrqd.onion/"
 
       - name: Setup SSH
         uses: webfactory/ssh-agent@v0.10.0

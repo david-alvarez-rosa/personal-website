@@ -1730,7 +1730,7 @@ address it generates
 #+begin_src sh
   $ sudo systemctl restart tor@default
   $ sudo cat /var/lib/tor/blog/hostname
-  dhevt6e4rtgbtr3jh53xrpwmgtilkah6nyjujocsspssrsexc7omxhid.onion
+  dalvrosaxg5lmevb72jfblxqamcpku7gfmo7megnm4mbxx5v7frmzrqd.onion
 #+end_src
 
 ** Serving the site
@@ -1743,7 +1743,7 @@ encryption.
 #+begin_src nginx
   server {
     listen 127.0.0.1:8080;
-    server_name dhevt6e4rtgbtr3jh53xrpwmgtilkah6nyjujocsspssrsexc7omxhid.onion;
+    server_name dalvrosaxg5lmevb72jfblxqamcpku7gfmo7megnm4mbxx5v7frmzrqd.onion;
 
     root /srv/tor.david.alvarezrosa.com;
     index index.html;
@@ -1765,7 +1765,7 @@ over Tor.  The fix is to build a second copy with the onion as its base
 URL
 
 #+begin_src sh
-  $ hugo --minify --baseURL="http://dhevt6e4rtgbtr3jh53xrpwmgtilkah6nyjujocsspssrsexc7omxhid.onion/"
+  $ hugo --minify --baseURL="http://dalvrosaxg5lmevb72jfblxqamcpku7gfmo7megnm4mbxx5v7frmzrqd.onion/"
 #+end_src
 
 The deploy pipeline does this automatically: every push builds the site
@@ -1778,7 +1778,7 @@ GitHub Actions workflow that builds and deploys the Tor copy.]
 \\
 
 That's it.  Read this site over Tor at
-~dhevt6e4rtgbtr3jh53xrpwmgtilkah6nyjujocsspssrsexc7omxhid.onion~.
+~dalvrosaxg5lmevb72jfblxqamcpku7gfmo7megnm4mbxx5v7frmzrqd.onion~.
 
 * DONE [#B] First Steps on a New Server                        :self_hosting:
 CLOSED: [2026-05-17 Sun 17:26]
