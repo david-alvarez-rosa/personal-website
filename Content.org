@@ -3436,6 +3436,9 @@ CLOSED: [2026-01-24 Sat 12:31]
     main .side:not(.meta):not(.byline):not(:has(img)) .sep { display: inline; }
     main .side:not(.meta):not(.byline):not(:has(img)) .sep::before { content: "·"; margin: 0 0.4rem; }
   }
+  @media print {
+    .side img { max-width: 12rem; margin-top: 0; }
+  }
   main p:first-of-type::first-letter { float: revert; font-size: revert; font-family: revert; padding: revert; }
 </style>
 #+end_export
@@ -3622,6 +3625,3 @@ You've been unsubscribed.  Sorry to see you go---you won't receive any
 more emails from this list.
 
 Changed your mind?  You can [[/#subscribe][subscribe again]] anytime.
-  @media print {
-    .side img { max-width: 12rem; margin-top: 0; }
-  }
