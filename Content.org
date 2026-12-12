@@ -4,6 +4,8 @@
 #+filetags: :blog:
 #+category: Blog
 
+* TODO [#B] High-frequency trading                                  :backlog:
+
 * TODO [#B] Implementing a hash map                                 :backlog:
 - https://github.com/rigtorp/spartan/blob/master/HashMap.h
 - https://github.com/rigtorp/HashMap
