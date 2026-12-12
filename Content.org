@@ -579,7 +579,7 @@ Implement a shared_ptr
 :EXPORT_HUGO_CUSTOM_FRONT_MATTER: :subtitle "Memory hierarchy." :image "images/exploring-cpu-caches.png"
 :END:
 
-A couple of decades ago, performance was bottlenecked by CPU compute.
+A few decades ago, performance was bottlenecked by CPU compute.
 Nowadays, even commodity hardware is ticking at extremely fast
 frequencies, 4 GHz+, with periods of 250 ps.[fn::A picosecond is one
 trillionth of a second.]  Latencies are now mostly dominated by data
@@ -590,18 +590,18 @@ drop latency below 1 ns.
 #+begin_export html
 <figure class="latency">
   <figcaption><p><strong>Orders of magnitude.</strong>  Latency to fetch
-  data, log scale.  Scaled so an L1 hit takes one second, DRAM takes 2.2 minutes, an SSD read 8 hours, an HDD 61 days, and a
-  packet to Sydney 11 years.</p></figcaption>
+  data, log scale.  Scaled so an L1 hit takes one second, DRAM takes 2.3 minutes, an SSD read 8 hours, an HDD 147 days, and a
+  packet to Sydney 12 years.</p></figcaption>
   <div class="chart">
-    <div class="plot" role="img" aria-label="Log-scale bar chart of access times. l1d 0.80 ns, l2 2.73 ns, l3 10.4 ns, dram 107 ns, ssd 23 micros, lan 0.48 ms, hdd 4.2 ms, sydney 287 ms.  Scaled so l1d takes 1 s: l2 3.4 s, l3 13 s, dram 2.2 min, ssd 8.0 h, lan 6.9 days, hdd 61 days, sydney 11 years.">
-      <div class="row"><span class="name">l1d</span><span class="track"><span class="bar" style="width:8.2%"></span></span><span class="val">0.80 ns</span><span class="scaled">1 s</span></div>
-      <div class="row"><span class="name">l2</span><span class="track"><span class="bar" style="width:13.1%"></span></span><span class="val">2.73 ns</span><span class="scaled">3.4 s</span></div>
-      <div class="row"><span class="name">l3</span><span class="track"><span class="bar" style="width:18.3%"></span></span><span class="val">10.4 ns</span><span class="scaled">13 s</span></div>
-      <div class="row"><span class="name">dram</span><span class="track"><span class="bar" style="width:27.5%"></span></span><span class="val">107 ns</span><span class="scaled">2.2 min</span></div>
-      <div class="row"><span class="name">ssd</span><span class="track"><span class="bar" style="width:48.7%"></span></span><span class="val">23 &#181;s</span><span class="scaled">8.0 h</span></div>
-      <div class="row"><span class="name">lan</span><span class="track"><span class="bar" style="width:60.7%"></span></span><span class="val">0.48 ms</span><span class="scaled">6.9 days</span></div>
-      <div class="row"><span class="name">hdd</span><span class="track"><span class="bar" style="width:69.3%"></span></span><span class="val">4.2 ms</span><span class="scaled">61 days</span></div>
-      <div class="row"><span class="name">sydney</span><span class="track"><span class="bar" style="width:86.0%"></span></span><span class="val">287 ms</span><span class="scaled">11 years</span></div>
+    <div class="plot" role="img" aria-label="Log-scale bar chart of access times. l1d 0.79 ns, l2 2.61 ns, l3 9.79 ns, dram 107 ns, ssd 23 micros, lan 0.48 ms, hdd 10 ms, sydney 287 ms.  Scaled so l1d takes 1 s: l2 3.3 s, l3 12 s, dram 2.3 min, ssd 8.1 h, lan 7.0 days, hdd 147 days, sydney 12 years.">
+      <div class="row"><span class="name">l1d</span><span class="track"><span class="bar" style="width:8.2%"></span></span><span class="val">0.79 ns</span><span class="scaled">1 s</span></div>
+      <div class="row"><span class="name">l2</span><span class="track"><span class="bar" style="width:12.9%"></span></span><span class="val">2.61 ns</span><span class="scaled">3.3 s</span></div>
+      <div class="row"><span class="name">l3</span><span class="track"><span class="bar" style="width:18.1%"></span></span><span class="val">9.79 ns</span><span class="scaled">12 s</span></div>
+      <div class="row"><span class="name">dram</span><span class="track"><span class="bar" style="width:27.5%"></span></span><span class="val">107 ns</span><span class="scaled">2.3 min</span></div>
+      <div class="row"><span class="name">ssd</span><span class="track"><span class="bar" style="width:48.7%"></span></span><span class="val">23 &#181;s</span><span class="scaled">8.1 h</span></div>
+      <div class="row"><span class="name">lan</span><span class="track"><span class="bar" style="width:60.7%"></span></span><span class="val">0.48 ms</span><span class="scaled">7.0 days</span></div>
+      <div class="row"><span class="name">hdd</span><span class="track"><span class="bar" style="width:72.7%"></span></span><span class="val">10 ms</span><span class="scaled">147 days</span></div>
+      <div class="row"><span class="name">sydney</span><span class="track"><span class="bar" style="width:86.0%"></span></span><span class="val">287 ms</span><span class="scaled">12 years</span></div>
       <div class="row"><span class="name"></span><span class="axis"><span style="left:9.09%">1 ns</span><span class="alt" style="left:36.36%">1 &#181;s</span><span style="left:63.64%">1 ms</span><span class="alt" style="left:90.91%">1 s</span></span><span class="val"></span></div>
     </div>
   </div>
