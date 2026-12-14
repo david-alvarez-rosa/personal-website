@@ -476,6 +476,17 @@ h2:focus-within .anchor {
         display: flow-root;
     }
 
+    .sn-toggle:not(:checked) + sup + .side:not(:has(img, figure)) {
+        display: none;
+    }
+
+    sup label {
+        cursor: pointer;
+        padding: 0.7rem 0.5rem;
+        margin: 0 -0.3rem;
+        -webkit-tap-highlight-color: transparent;
+    }
+
     .ornament {
         clear: both;
     }
