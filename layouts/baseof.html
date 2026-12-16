@@ -16,6 +16,9 @@
     {{ end }}
   {{ end }}
   {{ $title := or .Params.seotitle (printf "%s | %s" .Title site.Title) }}
+  {{ if eq .Kind "term" }}
+    {{ $title = printf "%s | %s" (replace .Data.Term "cpp" "c++" | title) site.Title }}
+  {{ end }}
   {{ $imageRes := "" }}
   {{ $imageURL := "" }}
   {{ with .Params.image }}

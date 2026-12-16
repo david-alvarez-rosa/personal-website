@@ -589,7 +589,8 @@ vs 3.26%.  Benchmark in ~CppPlayground/dsa/false_sharing.cpp~.
 - https://coffeebeforearch.github.io/2020/05/27/thread-affinity.html
 - https://coffeebeforearch.github.io/2020/03/27/perf-c2c.html
 
-* TODO [#B] Exploring CPU Caches                                :performance:
+* DONE [#B] Exploring CPU Caches                                :performance:
+CLOSED: [2026-12-16 Wed 19:17]
 :PROPERTIES:
 :EXPORT_FILE_NAME: exploring-cpu-caches
 :EXPORT_HUGO_CUSTOM_FRONT_MATTER: :subtitle "Memory hierarchy." :image "images/exploring-cpu-caches.png"

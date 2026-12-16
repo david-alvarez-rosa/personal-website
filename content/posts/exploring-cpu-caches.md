@@ -1,8 +1,9 @@
 +++
 title = "Exploring CPU Caches"
 author = ["David Álvarez Rosa"]
+date = 2026-12-16T19:17:00+00:00
 tags = ["blog", "performance"]
-draft = true
+draft = false
 subtitle = "Memory hierarchy."
 image = "images/exploring-cpu-caches.png"
 +++
