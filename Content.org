@@ -573,6 +573,22 @@ In-depth vector push_back following guide
 
 Implement a shared_ptr
 
+* TODO [#B] False Sharing                                           :backlog:
+
+Two threads, each incrementing its own ~std::atomic_uint64_t~.  Measured
+on homelab (2026-11-01, tuned, median of 5): packed in one line 9.01 ns
+per increment, padded to a line each 1.43 ns (6.3x).  L1-d misses 42.56%
+vs 3.26%.  Benchmark in ~CppPlayground/dsa/false_sharing.cpp~.
+
+- True sharing vs false sharing, MESI ownership of a line
+- Thread pinning, same core vs different cores
+- Finding the line with ~perf c2c~
+- Why the spin-lock and ring buffer posts pad their atomics
+- https://igoro.com/archive/gallery-of-processor-cache-effects/ (example 6)
+- https://coffeebeforearch.github.io/2019/12/28/false-sharing-tutorial.html
+- https://coffeebeforearch.github.io/2020/05/27/thread-affinity.html
+- https://coffeebeforearch.github.io/2020/03/27/perf-c2c.html
+
 * TODO [#B] Exploring CPU Caches                                :performance:
 :PROPERTIES:
 :EXPORT_FILE_NAME: exploring-cpu-caches
