@@ -10,9 +10,9 @@ image = "images/exploring-cpu-caches.png"
 A few decades ago, performance was bottlenecked by CPU compute.
 Nowadays, even commodity hardware is ticking at extremely fast
 frequencies, 4 GHz+, with periods of 250 ps.[^fn:1]  Latencies are now mostly dominated by data
-access, with a main memory DRAM access of 100 ns (400x a CPU cycle).
-Modern CPUs include three levels of caching for data access, which can
-drop latency below 1 ns.
+access, with a main memory access of 100 ns (400x a cycle).  Modern CPUs
+include three levels of caching for data access, which can drop latency
+below 1 ns.
 
 <figure class="latency">
   <figcaption><p><strong>Orders of magnitude.</strong>  Latency to fetch
@@ -94,14 +94,15 @@ cores share 16 MiB of L3.
 
 ## Cache lines {#cache-lines}
 
-The CPU loads data in 64-byte chunks, called cache lines.  A line holds
-sixteen 32-bit integers.  We can visualize the lines with the following
-benchmark that doubles every K-th element of an array.
+The CPU loads data in 64-byte chunks, called cache lines (e.g. a line
+holds sixteen 32-bit integers).  We can visualize the effect of cache
+lines with the following benchmark that triples every K-th element of an
+array.[^fn:2]
 
 ```cpp
 auto BM_Step(benchmark::State& state) -> void {
   const auto K = state.range(0);
-  auto array = std::vector<int>(64 * 1024 * 1024);  // 256 MiB
+  auto array = std::vector<std::uint32_t>(64 * 1024 * 1024);
   for (auto _ : state) {
     for (auto i = std::size_t{0}; i < array.size(); i += K) {
       array[i] *= 3;
@@ -113,14 +114,14 @@ auto BM_Step(benchmark::State& state) -> void {
 
 Intuitively, we expect that as K increases, time drops proportionally.
 For example, K=2 is doing half the multiplications of K=1, which would
-imply half the runtime.  However, with cores ticking at 5 GHz, the CPU
+imply half the runtime.  However, with cores ticking at 4 GHz, the CPU
 latency is negligible compared to data access latencies.  Since each
 64-byte cache line holds 16 integers, any value up to K=16 is fetching
 exactly the same number of lines, which leads to a flat line.
 
 <figure class="kth">
   <figcaption><p><strong>Every K-th int.</strong>  Time to multiply every
-  K-th element of a 256 MiB array.  Up to
+  K-th element of an array.  Up to
   K=16 every 64-byte line is still touched, and the time
   stays at 38 ms.  Past it, each doubling skips half the lines.</p></figcaption>
   <div class="chart">
@@ -175,7 +176,6 @@ exactly the same number of lines, which leads to a flat line.
   figure.kth .title { text-align: right; padding-right: 0.75rem; }
   figure.kth .xtitle { padding-top: 0.5rem; }
   figure.kth .top { position: relative; height: 1.7rem; margin: 0 1.5rem 0 calc(1.7rem + 2px); }
-  figure.kth .top span { position: absolute; bottom: 0.25rem; transform: translateX(-50%); }
   figure.kth .area {
     position: relative; height: 12.7rem;
     border-left: 2px solid var(--text); border-bottom: 2px solid var(--text);
@@ -214,7 +214,7 @@ exactly the same number of lines, which leads to a flat line.
   @container (max-width: 36.5rem) {
     figure.kth .xaxis .alt { display: none; }
   }
-  @container (max-width: 22rem) {
+  @container (max-width: 24rem) {
     figure.kth .xaxis span { display: none; }
     figure.kth .xaxis .few { display: inline; }
   }
@@ -233,7 +233,7 @@ Once it is larger, loads spill to the next level.
 
 ```cpp
 auto BM_Size(benchmark::State& state) -> void {
-  auto list = std::list<int>(state.range(0) * 1024 / 32);  // 32-byte nodes
+  auto list = std::list<std::uint32_t>(state.range(0) * 1024 / 32);
   std::ranges::generate(list, std::mt19937{42});
   list.sort();
   for (auto _ : state) {
@@ -249,12 +249,12 @@ cache levels, so we `sort` the nodes to make the next address
 unpredictable.
 
 <figure class="sizes">
-  <figcaption><p><strong>Time per hop.</strong>  A <code>std::list</code>
+  <figcaption><p><strong>Time per node.</strong>  A <code>std::list</code>
   from 4 KiB to 512 MiB, log scale.  Each plateau is a level that holds
   the whole list, and each cliff is a cache size, 32 KiB, 1 MiB and
   16 MiB.</p></figcaption>
   <div class="chart">
-    <div class="plot" role="img" aria-label="Line chart of time per hop against list size, log scale.  4 KiB 0.54 ns, 8 KiB 0.67 ns, 16 KiB 0.79 ns, 32 KiB 0.95 ns, 64 KiB 2.13 ns, 128 KiB 2.46 ns, 256 KiB 2.61 ns, 512 KiB 3.37 ns, 1 MiB 4.23 ns, 2 MiB 8.41 ns, 4 MiB 9.79 ns, 8 MiB 12.7 ns, 16 MiB 32.6 ns, 32 MiB 75.7 ns, 64 MiB 88.7 ns, 128 MiB 98.4 ns, 256 MiB 103 ns, 512 MiB 107 ns.">
+    <div class="plot" role="img" aria-label="Line chart of time per node against list size, log scale.  4 KiB 0.54 ns, 8 KiB 0.67 ns, 16 KiB 0.79 ns, 32 KiB 0.95 ns, 64 KiB 2.13 ns, 128 KiB 2.46 ns, 256 KiB 2.61 ns, 512 KiB 3.37 ns, 1 MiB 4.23 ns, 2 MiB 8.41 ns, 4 MiB 9.79 ns, 8 MiB 12.7 ns, 16 MiB 32.6 ns, 32 MiB 75.7 ns, 64 MiB 88.7 ns, 128 MiB 98.4 ns, 256 MiB 103 ns, 512 MiB 107 ns.">
       <span class="name title">ns</span>
       <div class="top name"><span style="left:8.82%">l1d</span><span style="left:32.35%">l2</span><span style="left:58.82%">l3</span><span style="left:85.29%">dram</span></div>
       <span></span>
@@ -338,7 +338,6 @@ unpredictable.
     background: var(--bg); padding: 0 0.15em; line-height: 1.1;
     white-space: nowrap; text-align: center;
   }
-  figure.sizes .lab span { display: block; }
   figure.sizes .xaxis { position: relative; height: 2rem; margin: 0 1.5rem 0 calc(1.7rem + 2px); }
   figure.sizes .xaxis span { position: absolute; top: 0.5rem; transform: translateX(-50%); white-space: nowrap; }
   figure.sizes .bound { stroke: var(--text); stroke-width: 1.5; stroke-dasharray: 4 4; vector-effect: non-scaling-stroke; }
@@ -349,13 +348,15 @@ unpredictable.
     figure.sizes .xaxis .alt { display: none; }
     figure.sizes .lab.opt { display: none; }
   }
-  @container (max-width: 22rem) {
+  @container (max-width: 24rem) {
     figure.sizes .xaxis span { display: none; }
     figure.sizes .xaxis .few { display: inline; }
   }
 </style>
 
-The chart is a staircase, with a step at each cache size.
+The chart is a staircase, with a step at each cache size.  While the
+list fits in L1d a node takes 0.79 ns, in L2 2.61 ns, in L3 9.79 ns,
+and past 16 MiB every node is a trip to DRAM at 107 ns.
 
 <br />
 
@@ -363,3 +364,5 @@ Reproduce it with the [benchmark](https://github.com/david-alvarez-rosa/CppPlayg
 
 [^fn:1]: A picosecond is one
     trillionth of a second.
+[^fn:2]: Adapted from Igor Ostrovsky's [Gallery of Processor Cache
+    Effects](https://igoro.com/archive/gallery-of-processor-cache-effects/).
