@@ -1,6 +1,6 @@
 import { chromium } from '@playwright/test';
 import { spawn } from 'node:child_process';
-import { mkdirSync, readFileSync } from 'node:fs';
+import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { setTimeout as sleep } from 'node:timers/promises';
 
 const [slug, baseUrl] = process.argv.slice(2);
@@ -24,7 +24,7 @@ const output = body.replace(figureRe, (_, name, inner) => {
 
 if (names.length) {
   mkdirSync(outDir, { recursive: true });
-  const server = spawn('hugo', ['server', '--buildDrafts', '-p', '1313', '--disableFastRender'], { stdio: 'ignore' });
+  const server = spawn('hugo', ['server', '--buildDrafts', '-p', '1313', '--watch=false'], { stdio: 'ignore' });
   let browser;
   try {
     browser = await chromium.launch({ executablePath: '/usr/bin/chromium' });
@@ -37,12 +37,15 @@ if (names.length) {
     }
     if (!loaded) throw new Error(`Could not load ${url}`);
     await page.evaluate(() => document.fonts.ready);
+    const shots = [];
     for (const name of names) {
       const figure = page.locator(`figure.${name}`);
       const chart = figure.locator('.chart');
       const target = (await chart.count()) ? chart : figure;
-      const path = `${outDir}/${slug}-${name}.png`;
-      await target.screenshot({ path });
+      shots.push([`${outDir}/${slug}-${name}.png`, await target.screenshot()]);
+    }
+    for (const [path, png] of shots) {
+      writeFileSync(path, png);
       console.error(`Rendered ${path}`);
     }
   } finally {
