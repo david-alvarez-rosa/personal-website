@@ -9,7 +9,7 @@ mkdirSync(outDir, { recursive: true });
 
 const server = spawn('hugo', ['server', '--buildDrafts', '-p', '1313', '--disableFastRender'], { stdio: 'ignore' });
 try {
-  const browser = await chromium.launch();
+  const browser = await chromium.launch({ executablePath: '/usr/bin/chromium' });
   const page = await browser.newPage({ deviceScaleFactor: 2 });
   for (let i = 0; i < 50; i++) {
     try { await page.goto(`http://localhost:1313/posts/${slug}/`, { timeout: 1000 }); break; }

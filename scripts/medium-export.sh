@@ -49,6 +49,7 @@ fi
   echo "# ${title}"
   [[ -n "$subtitle" ]] && echo -e "\n${subtitle}\n"
   awk 'NR==1 && /^\+\+\+/ {f=1; next} f && /^\+\+\+/ {f=0; next} !f' "$src" \
+    | (cd "$root" && node scripts/render-figures.mjs "$slug" "$BASE_URL") \
     | mathfix \
     | awk '/^```/ {c=!c; print; next} c && /^[ \t]*$/ {print " "; next} {print}' \
     | awk -v base="$BASE_URL" '
@@ -80,3 +81,7 @@ fi
 firefox "$out"
 
 echo "In Medium: fix subtitle + captions; paste table screenshots from $tabledir."
+if compgen -G "$root/static/images/${slug}-*.png" >/dev/null; then
+  echo "Charts must be live before pasting: commit and release them, or upload now with:" >&2
+  echo "  rsync -t $root/static/images/${slug}-*.png root@homelab:/srv/david.alvarezrosa.com/images/" >&2
+fi

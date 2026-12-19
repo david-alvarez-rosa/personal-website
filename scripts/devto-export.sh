@@ -24,6 +24,7 @@ else
   echo "Defaulting to latest published post: $src" >&2
 fi
 slug="$(basename "$src" .md)"
+root="$(cd "$(dirname "$src")/../.." && pwd)"
 canonical="${BASE_URL}/posts/${slug}/"
 out="${TMPDIR:-/tmp}/devto-${slug}.md"
 
@@ -47,6 +48,7 @@ fi
 
 body="${out%.md}.body"
 awk 'NR==1 && /^\+\+\+/ {f=1; next} f && /^\+\+\+/ {f=0; next} !f' "$src" \
+  | (cd "$root" && node scripts/render-figures.mjs "$slug" "$BASE_URL") \
   | mathfix \
   | awk -v base="$BASE_URL" '
       /\{\{<[ ]*figure/ {
@@ -118,3 +120,7 @@ command -v firefox >/dev/null && firefox "https://dev.to/new" >/dev/null 2>&1 &
 echo "Wrote $out" >&2
 echo "In dev.to: select-all in the editor, paste, then check tags + add a cover image." >&2
 echo "canonical_url is set to $canonical (no duplicate-content penalty)." >&2
+if compgen -G "$root/static/images/${slug}-*.png" >/dev/null; then
+  echo "Charts must be live before pasting: commit and release them, or upload now with:" >&2
+  echo "  rsync -t $root/static/images/${slug}-*.png root@homelab:/srv/david.alvarezrosa.com/images/" >&2
+fi
